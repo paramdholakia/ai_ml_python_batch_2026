@@ -325,8 +325,8 @@ Default parameters : It's the default value given to the parameters in a functio
 
 # -------------------------------------------------------------------
 
-def greet(age, name = "User"):
-    print(name, age)
+# def greet(age, name = "User"):
+#     print(name, age)
 
 
 # Types of Arguement : 
@@ -730,3 +730,402 @@ And a quick way to remember the variable scoping is  : L E G B
 #     print("Inside First - End")
 
 # first()
+
+
+# ------------------------------------------
+
+# Recursion : Whenever a function calls itself, it's called recursion
+
+# def printHello(count):
+#     if count > 10:
+#         return None
+#     print(f"Hello --> {count}")
+#     printHello(count - 1)
+
+# printHello(1)
+
+"""
+def func(parameters) : 
+    # base case
+
+    # code
+
+    # func(arguemnt update)
+
+"""
+
+# def f(n):
+#     if n > 10:
+#         return None
+
+#     print(n)
+#     f(n+1)
+
+# f(1)
+
+
+# def f(n):
+#     if n == 0:
+#         return
+#     print(n)
+#     f(n-1)
+
+# f(10)
+
+# def func(n, sum):
+#     if n == 0:
+#         print(sum)
+#         return
+
+#     sum += n 
+
+#     func(n-1, sum)
+
+# func(5, 0)
+
+#  5! = 5 * 4 * 3 * 2 * 1
+# def factorial(number, multiplier):
+#     if number == 0:
+#         print(multiplier)
+#         return
+
+#     multiplier *= number
+
+#     factorial(number - 1, multiplier)
+
+# factorial(998, 1)
+
+
+# 1 2 3 4 5 5 4 3 2 1
+
+# def f(n):
+#     if n > 5:
+#         return
+
+#     print(n, end=" ")
+
+#     f(n+1)
+
+#     print(n, end=" ")
+
+# f(1)
+
+
+"""
+Input: 5
+Output:
+5 x 1 = 5
+5 x 2 = 10
+...
+5 x 10 = 50
+"""
+
+# def func(n, i=1):
+#     if i > 10:
+#         return
+#     print(f"{n} X {i} = {n*i}")
+#     func(n, i+1)
+
+# func(5)
+
+# 0, 1, 1, 2, 3, 5, 8, 13, 21, .....
+
+# Calculate a raised to power b
+# 2 ^ 5 = 2 * 2 * 2 * 2 * 2
+
+# def func(num,power,mul=1):
+#     if power==0:
+#         print(mul)
+#         return
+#     mul=mul*num    
+#     func(num,power-1,mul)    
+    
+# func(5,3)
+
+
+# Count digits of a number
+# def digitCount(number, count = 0):
+#     if number == 0:
+#         print(count)
+#         return
+
+#     count += 1
+
+#     digitCount(number // 10, count)
+
+# digitCount(12345)
+
+
+# Sum of digits of a number
+# def digitSum(number, sum=0):
+#     if number == 0:
+#         print(sum)
+#         return
+
+#     sum += number % 10
+
+#     digitSum(number // 10, sum)
+
+# digitSum(12345)
+
+
+# Product of digits
+
+# def digitSum(number, sum=1):
+#     if number == 1:
+#         print(sum)
+#         return
+
+#     sum *= number % 10
+
+#     digitSum(number // 10, sum)
+
+# digitSum(12345)
+
+
+# ---------------------------------------------------------------
+
+
+
+# def add(x):
+#     if x == 0:
+#         return 0
+#     return x + add(x-1)
+
+
+# def factorial(x):
+#     if x == 0:
+#         return 1
+#     return x * factorial(x-1)
+
+# 5
+# print(add(5))
+# print(factorial(5))
+
+
+
+# String --> Reverse a string 
+# Slicing
+
+# def rev(string):
+#     if string == "":
+#         return ""
+#     return  rev(string[1:]) + string[0]
+
+
+# print(rev("ABCD"))
+
+
+# def fibonnaci(n):
+#     if n <= 1:
+#         return n 
+
+#     return fibonnaci(n-1) + fibonnaci(n-2)
+
+# print(fibonnaci(50))
+
+
+# 
+# memo = {}
+# memo = dict()
+
+# def fibonnaci(n):
+#     if n <= 1:
+#         return n 
+
+#     # If our number already exists in memory
+#     # then return that number instead of calling other branches
+#     if n in memo:
+#         return memo[n]
+    
+#     memo[n] = fibonnaci(n-1) + fibonnaci(n-2)
+
+#     return memo[n]
+
+
+
+"""
+What is a Lambda Function?
+A lambda function is a small, anonymous function that can accept any number of arguments but contains only one expression.
+
+Syntax : 
+    lambda arguments: expression
+
+square = lambda x: x ** 2
+square(5) 
+________________________________________________________________
+Component   |	Meaning                                        |
+________________________________________________________________
+square	    |   Variable storing the function                  |
+lambda	    |   Keyword to create an anonymous function        |
+x	        |   Parameter                                      |
+:	        |   Separates parameters from expression           |
+x ** 2	    |   Expression automatically returned              |
+________________________________________________________________
+"""
+
+# double = lambda n : n * 2
+# print(double(2))
+# print( (lambda n : n*2)(5) )
+
+# avg = lambda a,b,c : (a+b+c)/3
+# print(avg(5, 10, 15))
+
+# print( (lambda a,b,c : (a+b+c)/3)(5,10,15) )
+
+# greet = lambda: "Hello World"
+# print(greet())
+
+# Default parameters in lambda functions
+# print((lambda x=0, y=0: x+y)(4))
+
+
+# maximum = lambda a,b: a if a > b else b 
+# print(maximum(4,5))
+
+# print((lambda x: "Even" if x % 2 == 0 else "Odd" )(2))
+
+# print( (lambda x: "Positive" if x > 0 else ("Negative" if x < 0 else "Zero"))(-5) )
+
+
+"""
+Where do we actually use Lambda?
+
+Lambda functions are particularly useful when passing a function as an argument to another function.
+- map()
+- filter()
+- reduce()
+- sorted()
+- min() and max()
+
+________________________________________________________________
+Normal function	                Lambda function
+________________________________________________________________
+Uses def	                    Uses lambda
+Has a declared name	            Anonymous by default
+Explicit return	                Implicit return of expression
+Multiple statements	            Single expression
+Suitable for complex logic	    Suitable for short operations, higher order functions such as
+                                sort(), filter(), map(), reduce()
+________________________________________________________________
+"""
+
+# map()
+# def square(n):
+#     return n ** 2
+
+# sq = lambda x: x**2
+
+numbers = [1, 2, 3, 4, 5]
+
+# print(numbers)
+# for i in range(0, len(numbers)):
+#     numbers[i] = square(numbers[i])
+    # numbers[i] = sq(numbers[i])
+# print(numbers)
+
+# print(list(map(square, numbers)))
+# print(list(map(sq, numbers)))
+
+# print(list(map(lambda x: x**2, numbers)))
+# print(numbers)
+
+# +, -, *, /
+# print(list(map(lambda x: x+5, numbers)))
+# print(list(map(lambda x: x-5, numbers)))
+# print(list(map(lambda x: x/5, numbers)))
+# print(list(map(lambda x: x*5, numbers)))
+
+
+# filter()
+
+# numbers = list(range(1,11))
+
+# evenLsit = list(filter(lambda x: x % 2 == 0, numbers))
+# oddLsit = list(filter(lambda x: x % 2 != 0, numbers))
+
+# print(evenLsit)
+# print(oddLsit)
+
+
+
+from functools import reduce
+
+# reduce(function, iterable)
+# numbers = [10, 20, 30, 40, 50]
+# reduce_res = reduce(lambda x, y : x + y, numbers)
+# print(reduce_res)
+
+# print(reduce(lambda x, y : x * y, numbers))
+
+"""
+initial list  : 10, 20, 30, 40, 50
+
+step 1 : take two elements from list
+    x = 10 + y = 20 -> 10 + 20 -> 30
+    x = 30 , y = 30 -> 60
+    x = 60 , y = 40 -> 100
+    x = 100, y = 50 -> 150   
+"""
+
+
+# print(reduce(lambda x, y: x if x > y else y, numbers))
+""" 
+initial list  : 10, 20, 30, 20
+    x = 10, y = 20      ->  if x < y    --> x = y
+    x = 20, y = 30      ->  if x < y    --> x = y
+    x = 30, y = 20      ->  if x < y    --> x = x
+    x = 30
+"""
+
+# words = ["Hello", "World", ",", "Welcome", "to", "Python"]
+# print(reduce(lambda a, b : a + " " + b, words))
+
+
+# sorted()
+# cars = ["Eritgaa", "Suzuki", "Fortuner", "Alto", "K9"]
+
+# print(sorted(cars))
+# print(cars)
+
+
+# result = sorted(cars, key= lambda x : len(x))
+
+"""
+current list = ["Eritgaa", "Suzuki", "Fortuner", "Alto", "K9"]
+ cars -> lambda x : len(x)
+   "Eritgaa" -> 7
+   "Suzuki" -> 6, 
+   "Fortuner" -> 8, 
+   "Alto" -> 4, 
+   "K9" -> 2 
+
+   
+   K9, Alto, Suzuki, Ertigaa, Fortuner
+
+   """
+
+# print(result)
+
+
+
+"""
+Task 1: Shopping Bill Calculator
+prices = [100, 250, 500, 75, 1000, 50]
+
+
+Requirements:
+1. Filter products costing more than ₹100.
+2. Apply 18% GST.
+3. Calculate the final bill using reduce().
+"""
+prices = [100, 250, 500, 75, 1000, 50]
+
+print("Products costing more than 100 : ", list(filter(lambda x: x > 100, prices)))
+
+prices = list(map(lambda x: x + x * 0.18, prices))
+
+print("After 18% GST : ", prices)
+
+print("Final Bill : ", reduce(lambda x, y : x + y, prices))
+
